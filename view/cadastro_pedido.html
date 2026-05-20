@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro de Pedidos</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#fff0f6;
+      padding:40px;
+    }
+
+    .container{
+      max-width:750px;
+      margin:auto;
+      background:white;
+      padding:30px;
+      border-radius:18px;
+      border:2px solid #ffc0cb;
+      box-shadow:0 6px 18px rgba(255,105,180,0.2);
+    }
+
+    h1{
+      text-align:center;
+      color:#d63384;
+      margin-bottom:25px;
+    }
+
+    .form-group{
+      margin-bottom:18px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      color:#c2185b;
+      font-weight:bold;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      padding:12px;
+      border:2px solid #ffb6c1;
+      border-radius:10px;
+      outline:none;
+      transition:0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+      border-color:#ff69b4;
+      box-shadow:0 0 8px rgba(255,105,180,0.3);
+    }
+
+    textarea{
+      resize:none;
+      height:100px;
+    }
+
+    .btn{
+      width:100%;
+      padding:14px;
+      background:#ff69b4;
+      color:white;
+      border:none;
+      border-radius:12px;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .btn:hover{
+      background:#e754a3;
+    }
+
+    .pedido-preview{
+      margin-top:25px;
+      padding:18px;
+      border-radius:12px;
+      background:#fff5fa;
+      border:2px dashed #ffb6c1;
+      display:none;
+    }
+
+    .pedido-preview h2{
+      color:#d63384;
+      margin-bottom:12px;
+    }
+
+    .pedido-preview p{
+      margin-bottom:8px;
+      color:#444;
+    }
+
+    .voltar {
+  display: block;
+  text-align: center;
+  margin-top: 15px;
+  text-decoration: none;
+  background: #d63384;
+  color: white;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.voltar:hover {
+  background: #b0256d;
+}
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>🛍️ Cadastro de Pedido</h1>
+
+    <form id="formPedido">
+
+      <div class="form-group">
+        <label>Nome do Cliente</label>
+
+        <input 
+          type="text"
+          id="cliente"
+          placeholder="Digite o nome do cliente"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Produto</label>
+
+        <select id="produto">
+
+          <option>Batom Matte</option>
+          <option>Base Líquida</option>
+          <option>Paleta de Sombras</option>
+          <option>Blush Rosa</option>
+          <option>Máscara de Cílios</option>
+
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Quantidade</label>
+
+        <input 
+          type="number"
+          id="quantidade"
+          placeholder="Digite a quantidade"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label>Forma de Pagamento</label>
+
+        <select id="pagamento">
+
+          <option>Pix</option>
+          <option>Cartão de Crédito</option>
+          <option>Cartão de Débito</option>
+          <option>Dinheiro</option>
+
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Observações</label>
+
+        <textarea 
+          id="observacao"
+          placeholder="Digite observações do pedido"
+        ></textarea>
+      </div>
+
+      <button 
+        type="submit"
+        class="btn"
+      >
+        Finalizar Pedido
+      </button>
+
+    </form>
+
+    <div 
+      class="pedido-preview"
+      id="preview"
+    >
+
+      <h2>✨ Pedido Registrado</h2>
+
+      <p id="previewCliente"></p>
+      <p id="previewProduto"></p>
+      <p id="previewQuantidade"></p>
+      <p id="previewPagamento"></p>
+      <p id="previewObservacao"></p>
+
+    </div>
+
+<a class="voltar" href="tela_principal.html">
+  ⬅ Voltar para a Tela Principal
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("formPedido");
+
+    form.addEventListener("submit", function(event){
+
+      event.preventDefault();
+
+      // Captura dos dados
+      const cliente = document.getElementById("cliente").value;
+      const produto = document.getElementById("produto").value;
+      const quantidade = document.getElementById("quantidade").value;
+      const pagamento = document.getElementById("pagamento").value;
+      const observacao = document.getElementById("observacao").value;
+
+      // Confirmação nativa do navegador
+      const confirmar = confirm(
+        "Deseja finalizar o pedido de " + cliente + " ?"
+      );
+
+      if(confirmar){
+
+        // Mensagem do navegador
+        alert("Pedido cadastrado com sucesso!");
+
+        // Mostrar preview
+        document.getElementById("preview").style.display = "block";
+
+        document.getElementById("previewCliente").innerHTML =
+          "<strong>Cliente:</strong> " + cliente;
+
+        document.getElementById("previewProduto").innerHTML =
+          "<strong>Produto:</strong> " + produto;
+
+        document.getElementById("previewQuantidade").innerHTML =
+          "<strong>Quantidade:</strong> " + quantidade;
+
+        document.getElementById("previewPagamento").innerHTML =
+          "<strong>Pagamento:</strong> " + pagamento;
+
+        document.getElementById("previewObservacao").innerHTML =
+          "<strong>Observações:</strong> " + observacao;
+
+      }else{
+
+        alert("Pedido cancelado!");
+
+      }
+
+    });
+
+  </script>
+
+</body>
+</html>

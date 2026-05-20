@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Cliente</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff0f6;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      border: 2px solid #ffc0cb;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #c2185b;
+      font-weight: bold;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ffb6c1;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff69b4;
+      box-shadow: 0 0 8px rgba(255,105,180,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e754a3;
+    }
+
+    .voltar {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #d63384;
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .voltar:hover {
+      background: #b0256d;
+    }
+
+    .mensagem {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff5fa;
+      border: 2px dashed #ffb6c1;
+      color: #c2185b;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>💖 Cadastro de Cliente</h1>
+
+    <form id="formCliente">
+
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="nome" required>
+      </div>
+
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="email" required>
+      </div>
+
+      <div class="form-group">
+        <label>Telefone</label>
+        <input type="text" id="telefone" required>
+      </div>
+
+      <button class="btn" type="submit">
+        Cadastrar
+      </button>
+
+    </form>
+
+    <div class="mensagem" id="mensagem">
+      Cliente cadastrado com sucesso! 💖
+    </div>
+
+    <a class="voltar" href="tela_principal.html">
+      ⬅ Voltar para a Tela Principal
+    </a>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("formCliente");
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+
+      const confirmar = confirm(
+        "Deseja cadastrar o cliente " + nome + "?"
+      );
+
+      if (!confirmar) {
+        return;
+      }
+
+      document.getElementById("mensagem").style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("mensagem").style.display = "none";
+      }, 3000);
+
+      form.reset();
+    });
+
+  </script>
+
+</body>
+
+</html>

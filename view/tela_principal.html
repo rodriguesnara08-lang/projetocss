@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Tela Principal</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff0f6;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .menu {
+      background: white;
+      padding: 40px;
+      border-radius: 18px;
+      border: 2px solid #ffc0cb;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.2);
+      width: 320px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #d63384;
+      margin-bottom: 25px;
+    }
+
+    a {
+      display: block;
+      text-decoration: none;
+      background: #ff69b4;
+      color: white;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    a:hover {
+      background: #e754a3;
+      transform: scale(1.05);
+    }
+
+    .sair {
+      background: #d63384;
+    }
+
+    .sair:hover {
+      background: #b0256d;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="menu">
+
+    <h1>💖 Menu Principal</h1>
+
+    <a href="cadastro_cliente.html">
+      Cadastro de Cliente
+    </a>
+
+    <a href="cadastro_de_produto.html">
+      Cadastro de Produto
+    </a>
+
+    <a href="cadastro_pedido.html">
+      Cadastro de Pedido
+    </a>
+
+    <a class="sair" href="tela_login.html">
+      Sair
+    </a>
+
+  </div>
+
+</body>
+
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Cadastro de Produtos</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff0f6;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 18px;
+      border: 2px solid #ffc0cb;
+      box-shadow: 0 6px 18px rgba(255, 105, 180, 0.2);
+    }
+
+    h1 {
+      text-align: center;
+      color: #d63384;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      color: #c2185b;
+      font-weight: bold;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ffb6c1;
+      border-radius: 10px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: #ff69b4;
+      box-shadow: 0 0 8px rgba(255,105,180,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: #ff69b4;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #e754a3;
+    }
+
+    .mensagem {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff5fa;
+      border: 2px dashed #ffb6c1;
+      color: #c2185b;
+      display: none;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .voltar {
+      display: block;
+      text-align: center;
+      margin-top: 15px;
+      text-decoration: none;
+      background: #d63384;
+      color: white;
+      padding: 12px;
+      border-radius: 10px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .voltar:hover {
+      background: #b0256d;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>💖 Cadastro de Produtos</h1>
+
+    <form id="formProduto">
+
+      <div class="form-group">
+        <label>Nome do Produto</label>
+        <input type="text" id="nome" required>
+      </div>
+
+      <div class="form-group">
+        <label>Preço</label>
+        <input type="number" id="preco" required>
+      </div>
+
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="categoria">
+          <option>Cosméticos</option>
+          <option>Roupas</option>
+          <option>Acessórios</option>
+          <option>Outros</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Descrição</label>
+        <textarea id="descricao" rows="3"></textarea>
+      </div>
+
+      <button class="btn" type="submit">
+        Cadastrar
+      </button>
+
+    </form>
+
+    <div class="mensagem" id="mensagem">
+      Produto cadastrado com sucesso! 💖
+    </div>
+
+    <a class="voltar" href="tela_principal.html">
+      ⬅ Voltar para a Tela Principal
+    </a>
+
+  </div>
+
+  <script>
+
+    const form = document.getElementById("formProduto");
+
+    let produtos = JSON.parse(localStorage.getItem("produtos")) || [];
+
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+
+      const confirmar = confirm(
+        "Deseja cadastrar o produto " + nome + "?"
+      );
+
+      if (!confirmar) {
+        return;
+      }
+
+      const novoProduto = {
+        nome: document.getElementById("nome").value,
+        preco: document.getElementById("preco").value,
+        categoria: document.getElementById("categoria").value,
+        descricao: document.getElementById("descricao").value
+      };
+
+      produtos.push(novoProduto);
+      localStorage.setItem("produtos", JSON.stringify(produtos));
+
+      document.getElementById("mensagem").style.display = "block";
+
+      setTimeout(() => {
+        document.getElementById("mensagem").style.display = "none";
+      }, 3000);
+
+      form.reset();
+    });
+
+  </script>
+
+</body>
+
+</html>
